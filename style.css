@@ -507,3 +507,6 @@ article p{line-height:1.85}
 #links a b{font-weight:500}
 html{scrollbar-gutter:stable}
 @supports not (height:100dvh){dialog{max-height:100vh}#enlarge{max-height:95vh}#enlarge img{max-height:80vh}}
+/* Direct links focus the relevant heading for assistive technology. */
+:is(section,h2,div)[tabindex="-1"]:focus{outline:none}
+@media(forced-colors:active){:focus-visible{outline:2px solid Highlight}}
