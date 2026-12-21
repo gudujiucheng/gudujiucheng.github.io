@@ -1,632 +1,125 @@
 <!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>洪浪珠宝 - 专业珠宝定制与销售</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Microsoft YaHei', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f8f8;
-        }
-        .header {
-            background-color: #fff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            padding: 15px 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-        .nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 20px;
-        }
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #c0392b;
-        }
-        .nav-links {
-            display: flex;
-            align-items: center;
-        }
-        .nav-links a {
-            margin-left: 30px;
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-        }
-        .nav-links a:hover {
-            color: #c0392b;
-        }
-        .main {
-            max-width: 1200px;
-            margin: 80px auto 0;
-            padding: 20px;
-        }
-        .section {
-            background: #fff;
-            padding: 30px;
-            margin-bottom: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .section h2 {
-            color: #c0392b;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #f0f0f0;
-            font-size: 24px;
-        }
-        .section p {
-            margin-bottom: 15px;
-            text-align: justify;
-            font-size: 16px;
-        }
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        .product-card {
-            background: #fff;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
-        .product-card:hover {
-            transform: translateY(-5px);
-        }
-        .product-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-        .product-info {
-            padding: 15px;
-        }
-        .product-info h3 {
-            color: #c0392b;
-            margin-bottom: 10px;
-            font-size: 18px;
-        }
-        .contact-info {
-            background: #f9f9f9;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-        .contact-info p {
-            margin-bottom: 10px;
-        }
-        .footer {
-            background: #333;
-            color: #fff;
-            text-align: center;
-            padding: 20px;
-            margin-top: 50px;
-        }
-        .footer a {
-            color: #fff;
-            text-decoration: underline;
-        }
-        .circular-text-container {
-            position: fixed;
-            right: 30px;
-            bottom: 30px;
-            width: 150px;
-            height: 150px;
-            z-index: 999;
-        }
-        .circular-text {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: rgba(192, 57, 43, 0.9);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            animation: rotate 20s linear infinite;
-        }
-        .circular-text span {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform-origin: 0 75px;
-            color: white;
-            font-size: 14px;
-            white-space: nowrap;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-        }
-        @keyframes rotate {
-            from {
-                transform: rotate(0deg);
-            }
-            to {
-                transform: rotate(360deg);
-            }
-        }
-        @media screen and (max-width: 768px) {
-            .header {
-                padding: 10px 0;
-            }
-            .nav {
-                flex-direction: column;
-                padding: 0 15px;
-            }
-            .logo {
-                font-size: 20px;
-                margin-bottom: 10px;
-            }
-            .nav-links {
-                width: 100%;
-                flex-direction: column;
-                align-items: center;
-                display: none;
-            }
-            .nav-links.active {
-                display: flex;
-            }
-            .nav-links a {
-                margin: 10px 0;
-                width: 100%;
-                text-align: center;
-                padding: 10px;
-                border-bottom: 1px solid #eee;
-            }
-            .menu-toggle {
-                display: block;
-                position: absolute;
-                right: 20px;
-                top: 15px;
-                font-size: 24px;
-                cursor: pointer;
-            }
-            .main {
-                margin-top: 60px;
-                padding: 15px;
-            }
-            .section {
-                padding: 20px;
-            }
-            .section h2 {
-                font-size: 20px;
-            }
-            .section p {
-                font-size: 14px;
-            }
-            .product-grid {
-                grid-template-columns: 1fr;
-            }
-            .product-card img {
-                height: 180px;
-            }
-            .product-info h3 {
-                font-size: 16px;
-            }
-            .contact-info {
-                padding: 15px;
-            }
-            .shop-link {
-                color: #c0392b;
-                text-decoration: none;
-                font-weight: bold;
-            }
-            .shop-link:hover {
-                text-decoration: underline;
-            }
-            .circular-text-container {
-                width: 120px;
-                height: 120px;
-                right: 20px;
-                bottom: 20px;
-            }
-            .circular-text span {
-                transform-origin: 0 60px;
-                font-size: 12px;
-            }
-        }
-        .curved-carousel {
-            position: relative;
-            width: 100%;
-            height: 80px;
-            background: linear-gradient(180deg, rgba(192, 57, 43, 0.95) 0%, rgba(192, 57, 43, 0.8) 100%);
-            margin-top: 60px;
-            overflow: hidden;
-            cursor: pointer;
-        }
-        .carousel-track {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transform-style: preserve-3d;
-            perspective: 1000px;
-        }
-        .carousel-item {
-            position: absolute;
-            width: 300px;
-            text-align: center;
-            color: white;
-            font-size: 18px;
-            padding: 10px 20px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(5px);
-            transition: all 0.3s ease;
-            transform-origin: center center;
-            cursor: pointer;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-            white-space: nowrap;
-        }
-        .carousel-item:hover {
-            transform: scale(1.1) translateY(-5px);
-            background: rgba(255, 255, 255, 0.2);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        @keyframes carousel {
-            0% {
-                transform: translateX(100%) scale(0.8);
-                opacity: 0;
-            }
-            10% {
-                transform: translateX(50%) scale(1);
-                opacity: 1;
-            }
-            90% {
-                transform: translateX(-50%) scale(1);
-                opacity: 1;
-            }
-            100% {
-                transform: translateX(-100%) scale(0.8);
-                opacity: 0;
-            }
-        }
-        @media screen and (max-width: 768px) {
-            .curved-carousel {
-                height: 60px;
-                margin-top: 50px;
-            }
-            .carousel-item {
-                width: 250px;
-                font-size: 16px;
-                padding: 8px 15px;
-            }
-        }
-        .curved-text-flow {
-            position: relative;
-            width: 100%;
-            height: 120px;
-            background: linear-gradient(180deg, rgba(192, 57, 43, 0.95) 0%, rgba(192, 57, 43, 0.8) 100%);
-            margin-top: 60px;
-            overflow: hidden;
-            perspective: 1000px;
-            transform-style: preserve-3d;
-        }
-        .text-container {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            transform-style: preserve-3d;
-            animation: rotate 20s linear infinite;
-        }
-        .text-item {
-            position: absolute;
-            color: white;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            transform-origin: center center;
-            animation: scale 2s ease-in-out infinite;
-            animation-delay: calc(var(--delay) * 1s);
-        }
-        .text-item:hover {
-            transform: scale(1.2) translateZ(20px);
-            color: #ffd700;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-        }
-        @keyframes rotate {
-            from {
-                transform: rotateY(0deg);
-            }
-            to {
-                transform: rotateY(360deg);
-            }
-        }
-        @keyframes scale {
-            0%, 100% {
-                transform: scale(1) translateZ(0);
-            }
-            50% {
-                transform: scale(1.1) translateZ(10px);
-            }
-        }
-        @media screen and (max-width: 768px) {
-            .curved-text-flow {
-                height: 100px;
-                margin-top: 50px;
-            }
-        }
-        .waterfall-container {
-            position: relative;
-            width: 100%;
-            height: 100px;
-            background: linear-gradient(90deg, rgba(192, 57, 43, 0.8) 0%, rgba(192, 57, 43, 0.6) 100%);
-            margin-top: 60px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding: 0 20px;
-        }
-        .waterfall-text {
-            position: absolute;
-            color: white;
-            font-size: 16px;
-            padding: 10px 20px;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 25px;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
-            animation: scroll linear infinite;
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            margin: 0 10px;
-        }
-        .waterfall-text:hover {
-            transform: scale(1.2) translateY(-2px);
-            background: rgba(255, 255, 255, 0.25);
-            color: #1e90ff;
-            box-shadow: 0 5px 20px rgba(30, 144, 255, 0.4);
-            animation-play-state: paused;
-            border-color: rgba(30, 144, 255, 0.4);
-        }
-        @keyframes scroll {
-            0% {
-                transform: translateX(100vw);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateX(-100%);
-                opacity: 0;
-            }
-        }
-        @media screen and (max-width: 768px) {
-            .waterfall-container {
-                height: 80px;
-                margin-top: 50px;
-            }
-            .waterfall-text {
-                font-size: 14px;
-                padding: 8px 16px;
-                border-radius: 20px;
-            }
-            .waterfall-text:hover {
-                transform: scale(1.15) translateY(-2px);
-            }
-        }
-    </style>
-</head>
-<body>
-    <header class="header">
-        <nav class="nav">
-            <div class="logo">洪浪珠宝</div>
-            <div class="menu-toggle">☰</div>
-            <div class="nav-links">
-                <a href="#about">关于我们</a>
-                <a href="#products">产品展示</a>
-                <a href="#features">品牌特色</a>
-                <a href="#contact">联系我们</a>
-                <a href="https://mobile.yangkeduo.com/mall_page.html?ps=gId0MURA2m" target="_blank" class="shop-link">拼多多店铺</a>
-            </div>
-        </nav>
-    </header>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#faf5ec" name="theme-color"/>
+<meta content="深圳水贝洪浪珠宝。选购足金手镯、项链、手链和金珠，了解来图定制、跨品牌足金换购与回收、首饰维修，在线试算费用。" name="description"/>
+<title>洪浪珠宝｜深圳水贝足金定制、以旧换新与黄金回收</title>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%2361080a' width='64' height='64' rx='8'/%3E%3Ctext x='32' y='48' text-anchor='middle' fill='%23fff2d8' font-size='46'%3E洪%3C/text%3E%3C/svg%3E" rel="icon"/>
+<link href="fonts.css?v=62e5f4175c" rel="stylesheet"/><link href="style.css?v=a1a206bd1d" rel="stylesheet"/>
+<link href="https://honglang.online/" rel="canonical"/><meta content="洪浪珠宝｜深圳水贝足金定制、以旧换新与黄金回收" property="og:title"/><meta content="website" property="og:type"/><meta content="洪浪珠宝" property="og:site_name"/><meta content="https://honglang.online/" property="og:url"/><meta content="深圳水贝洪浪珠宝。选购足金手镯、项链、手链和金珠，了解来图定制、跨品牌足金换购与回收、首饰维修，在线试算费用。" property="og:description"/><meta content="https://honglang.online/assets/hero-share.jpg" property="og:image"/><meta content="zh_CN" property="og:locale"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","@id":"https://honglang.online/#store","url":"https://honglang.online/","name":"洪浪珠宝","telephone":"+86 15695406000","address":{"@type":"PostalAddress","addressCountry":"CN","addressRegion":"广东省","addressLocality":"深圳市","streetAddress":"罗湖区水贝一路正福国际"},"openingHours":"Mo-Su 10:00-24:00"}</script></head>
+<body data-entry="home" data-site="yes">
+<svg aria-hidden="true" class="symbols" height="0" width="0" xmlns="http://www.w3.org/2000/svg">
+<symbol id="menuIcon" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"></path></symbol>
+<symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10.2" cy="10.2" r="8.2"></circle><path d="m16.3 16.3 6 6"></path></symbol>
+<symbol id="closeIcon" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"></path></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-7-7 7 7-7 7"></path></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M22 11.4c0 5-4.4 9-10 9-1.4 0-2.8-.2-4.1-.7L3 21l1.1-4.2a8.1 8.1 0 0 1-2.1-5.4c0-5 4.4-9 10-9s10 4 10 9Z"></path><path d="M7.5 11.5h.01m4.5 0h.01m4.5 0h.01" stroke-linecap="round" stroke-width="2.4"></path></symbol>
+</svg>
+<header>
+<div class="bar">
+<div class="explore"><button aria-haspopup="dialog" aria-label="探索洪浪，打开菜单" data-open="nav"><svg aria-hidden="true"><use href="#menuIcon"></use></svg><span>探索</span></button><a href="index.html#collection">选购金饰</a><a href="index.html#knowledge">黄金指南</a></div>
+<a aria-label="洪浪珠宝 HONG LANG 首页" class="logo" href="./"><strong>洪浪珠宝</strong><small>HONG LANG</small></a>
+<div class="actions">
+<button aria-haspopup="dialog" aria-label="搜索指南" data-open="search"><svg aria-hidden="true"><use href="#searchIcon"></use></svg></button>
+<button aria-haspopup="dialog" aria-label="联系顾问" data-open="contact"><svg aria-hidden="true"><use href="#chat"></use></svg><span>联系顾问</span></button>
+</div>
+</div>
+</header>
+<main aria-label="洪浪珠宝" id="main" tabindex="-1">
+<div id="home">
+<a aria-label="水贝足金 洪浪 · 查看金饰款式" class="cover" href="index.html#collection">
+<img alt="暖光窗影下，锤纹金镯斜倚在朱漆雕花盒上" fetchpriority="high" height="793" sizes="(max-width: 760px) 145vw, 100vw" src="assets/hero.webp" srcset="assets/hero-sm.webp 1100w, assets/hero.webp 1983w" width="1983"/>
+<div class="title"><h1>水贝足金</h1><div aria-hidden="true" class="seal">洪浪</div></div>
+</a>
+<nav aria-label="选购、换购与回收" class="services">
+<a href="index.html#collection"><svg aria-hidden="true" viewBox="0 0 44 44"><path d="M5 5c3 12 9 19 17 22C30 24 36 17 39 5M11 5c2 8 6 15 11 17 5-2 9-9 11-17"></path><circle cx="22" cy="32" r="6"></circle><path d="m22 29-2 3 2 3 2-3z"></path></svg><div><span>选购金饰</span><small>看款式与佩戴效果</small></div><svg aria-hidden="true" class="go"><use href="#arrow"></use></svg></a>
+<a href="exchange.html"><svg aria-hidden="true" viewBox="0 0 44 44"><path d="M4 20A18 18 0 0 1 34 9l3 4m-1-8 1 8-8-1M40 24A18 18 0 0 1 10 35l-3-4m1 8-1-8 8 1"></path><ellipse cx="22" cy="22" rx="13" ry="6" transform="rotate(-27 22 22)"></ellipse><path d="M10 27c1 4 8 5 16 1s11-10 8-12"></path></svg><div><span>以旧换新</span><small>足金等克换 · 免折旧</small></div><svg aria-hidden="true" class="go"><use href="#arrow"></use></svg></a>
+<a href="recycle.html"><svg aria-hidden="true" viewBox="0 0 44 44"><path d="M22 10v28M13 38h18M4 12h36M10 12 3 27a8 8 0 0 0 14 0L10 12Zm24 0-7 15a8 8 0 0 0 14 0L34 12ZM3 27h14m10 0h14"></path><circle cx="22" cy="7" r="3"></circle></svg><div><span>黄金回收</span><small>不限品牌 · 试算金额</small></div><svg aria-hidden="true" class="go"><use href="#arrow"></use></svg></a>
+</nav>
+<section aria-labelledby="collectionHead" class="collection section-wrap" id="collection">
+<div class="eyeline">HONG LANG <em></em> JEWELLERY</div>
+<h2 id="collectionHead">金饰选购</h2>
+<p class="fine">佩戴效果为 AI 示意，联系顾问查看实物、克重与报价。</p>
+<div class="looks">
+<div class="look">
+<button aria-haspopup="dialog" aria-label="放大查看云纹金镯佩戴示意" class="look-img" data-zoom=""><img alt="云纹金镯佩戴示意" height="1187" loading="lazy" src="assets/bangle.webp" width="950"/><svg aria-hidden="true"><use href="#searchIcon"></use></svg></button>
+<h3>云纹手镯</h3>
+<p>圈口、镯宽与实心款式</p>
+<button aria-haspopup="dialog" aria-label="向顾问询款 · 云纹手镯" class="inquire" data-item="云纹手镯" data-kind="buy" data-open="contact">向顾问询款 <svg aria-hidden="true"><use href="#arrow"></use></svg></button>
+</div>
+<div class="look">
+<button aria-haspopup="dialog" aria-label="放大查看牡丹圆牌项链佩戴示意" class="look-img" data-zoom=""><img alt="牡丹圆牌项链佩戴示意" height="1187" loading="lazy" src="assets/necklace.webp" width="950"/><svg aria-hidden="true"><use href="#searchIcon"></use></svg></button>
+<h3>牡丹圆牌</h3>
+<p>吊坠大小与链长搭配</p>
+<button aria-haspopup="dialog" aria-label="向顾问询款 · 牡丹圆牌项链" class="inquire" data-item="牡丹圆牌项链" data-kind="buy" data-open="contact">向顾问询款 <svg aria-hidden="true"><use href="#arrow"></use></svg></button>
+</div>
+<div class="look">
+<button aria-haspopup="dialog" aria-label="放大查看花纹转运珠红绳手链佩戴示意" class="look-img" data-zoom=""><img alt="花纹转运珠红绳手链佩戴示意" height="1187" loading="lazy" src="assets/bracelet.webp" width="950"/><svg aria-hidden="true"><use href="#searchIcon"></use></svg></button>
+<h3>红绳金珠</h3>
+<p>珠径、数量与手围</p>
+<button aria-haspopup="dialog" aria-label="向顾问询款 · 红绳金珠手链" class="inquire" data-item="红绳金珠手链" data-kind="buy" data-open="contact">向顾问询款 <svg aria-hidden="true"><use href="#arrow"></use></svg></button>
+</div>
+</div>
+<div class="buy-links"><a href="custom.html">选购与定制</a><a href="custom.html#sizing">尺寸指南</a><a href="custom.html#wedding">婚嫁三金</a><button aria-haspopup="dialog" data-kind="buy" data-open="contact">按预算咨询</button></div>
+</section>
+<div class="section-wrap heading" id="knowledge">
+<div class="eyeline">HONG LANG <em></em> GUIDE</div>
+<h2>黄金指南</h2>
+</div>
+<nav aria-label="黄金指南五个主题" class="gallery" id="guides">
+<a data-guide="verify" href="gold-guide.html"><div><img alt="放大镜下的金镯纹理" loading="lazy" src="assets/verify-sm.webp"/></div><h2>黄金鉴真</h2></a>
+<a data-guide="exchange" href="exchange.html"><div><img alt="漆盒中的素面旧镯和雕花新镯" loading="lazy" src="assets/exchange-sm.webp"/></div><h2>以旧换新</h2></a>
+<a data-guide="recycle" href="recycle.html"><div><img alt="精密秤上的金项链" loading="lazy" src="assets/recycle-sm.webp"/></div><h2>回收避坑<small>识别套路 · 试算金额</small></h2></a>
+<a data-guide="craft" href="craft.html"><div><img alt="镜面、浮雕与拉丝金饰细节" loading="lazy" src="assets/craft-sm.webp"/></div><h2>工艺对比</h2></a>
+<a data-guide="repair" href="repair.html"><div><img alt="工匠用镊子修复金链开口圈" loading="lazy" src="assets/repair-sm.webp"/></div><h2>首饰维修</h2></a>
+</nav>
+<section aria-label="常见问题" class="more" id="questions"><div><h2>常见问题</h2><a class="external" href="https://i.jzj9999.com/quoteh5/" rel="noopener noreferrer" target="_blank">查看今日金价 · 融通金 ↗</a></div>
+<div class="quick"><a href="exchange.html#ex-return">旧金能换更轻的款式吗？</a><a href="recycle.html#recycle-no-bill">没有发票，回收前要准备什么？</a><a href="recycle.html#recycle-mail">寄出黄金前要确认什么？</a><a href="custom.html#fit-bangle">手镯圈口怎么量？</a><a href="gold-guide.html#purity">足金 999 和 9999 差多少？</a><a href="craft.html#pore">3D 硬金为什么有小孔？</a><a href="repair.html#repair-brand">首饰断了，外店买的能修吗？</a><a href="custom.html#buy-delivery">定制要多久，能赶上送礼吗？</a></div>
+</section>
+<section class="invite" id="about">
+<small>深圳 · 水贝</small><h2>洪浪珠宝</h2>
+<p>我们在深圳水贝，提供足金首饰定制、换购与回收。<br/>发来喜欢的款式或旧金照片，和顾问一起核对明细。</p>
+<button aria-haspopup="dialog" data-open="contact"><svg aria-hidden="true"><use href="#chat"></use></svg>联系珠宝顾问</button>
+</section><p class="disclosure">本站金饰、佩戴及工艺场景为 AI 示意，款式、细节与供货情况请以实物和顾问确认为准。</p>
+</div>
 
-    <div class="waterfall-container" id="waterfallContainer"></div>
-
-    <main class="main">
-        <section id="about" class="section">
-            <h2>关于洪浪珠宝</h2>
-            <p>洪浪珠宝是一家专业的珠宝定制与销售企业，致力于为客户提供高品质的珠宝首饰产品。公司拥有专业的珠宝设计师团队和精湛的工艺技术，为客户打造独特的珠宝作品。</p>
-            <p>我们秉承"诚信为本，品质至上"的经营理念，不断追求卓越，为客户提供优质的珠宝产品和专业的服务体验。</p>
-        </section>
-
-        <section id="products" class="section">
-            <h2>产品展示</h2>
-            <div class="product-grid">
-                <div class="product-card">
-                   
-                    <div class="product-info">
-                        <h3>黄金手镯、手链</h3>
-                        <p>足金999，支持定制个样式手镯手链，产品定制化（定制周期2-5天）。</p>
-                    </div>
-                </div>
-                <div class="product-card">
-                   
-                    <div class="product-info">
-                        <h3>黄金项链</h3>
-                        <p>源头工厂，支持定制个样式项链，产品定制化（定制周期2-5天）。</p>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-info">
-                        <h3>黄金串珠</h3>
-                        <p>手绳手链diy足金999串珠配件，3d硬金，个性化自己diy</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="features" class="section">
-            <h2>品牌特色</h2>
-            <p>1. 专业设计团队：拥有经验丰富的珠宝设计师，为客户提供个性化定制服务。</p>
-            <p>2. 足金999：严格把控原材料含量，确保每件产品都达到足金999标准。</p>
-            <p>3. 超低工费：源头工厂，工费低至10元/克。</p>
-            <p>4. 售后服务：提供回收服务、以旧换新服务、永久维修焊接服务。</p>
-            <p>5. <a href="gold-guide.html" style="color: #c0392b; text-decoration: none;">黄金鉴别指南</a>：专业的黄金真伪鉴别知识，助您选购放心黄金。</p>
-        </section>
-
-        <section id="contact" class="section">
-            <h2>联系我们</h2>
-            <div class="contact-info">
-                <p>
-                    <img src="img/address.png" alt="" style="width:120px;border-radius:8px;display:block;margin-bottom:10px;">
-                </p>
-                <p>地址：广东省深圳市市罗湖区水贝一路正福国际</p>
-                <p>电话：156-9540-6000</p>
-                <p>
-                    <img src="img/qrCode.png" alt="" style="width:120px;border-radius:8px;display:block;margin-bottom:10px;">
-                </p>
-                <p>营业时间：周一至周日 10:00-24:00</p>
-                <p>网店地址：<a href="https://mobile.yangkeduo.com/mall_page.html?ps=gId0MURA2m" target="_blank" class="shop-link">拼多多旗舰店</a></p>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <p>© 2026 洪浪珠宝 版权所有</p>
-        <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">粤ICP备2026074313号-1</a></p>
-    </footer>
-
-    <script>
-        // 移动端菜单切换
-        document.querySelector('.menu-toggle').addEventListener('click', function() {
-            document.querySelector('.nav-links').classList.toggle('active');
-        });
-
-        // 点击导航链接后自动关闭菜单
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', function() {
-                document.querySelector('.nav-links').classList.remove('active');
-            });
-        });
-
-        // 文字横向滚动效果
-        const texts = [
-            { text: '✨ 黄金如何鉴别', link: 'gold-guide.html' },
-            { text: '💎 3D硬金为啥有个小孔', link: 'gold-3d.html' },
-            { text: '🌟 今日实时金价', link: 'https://i.jzj9999.com/quoteh5/', target: '_blank' },
-            { text: '💫 黄金首饰保养指南', link: 'gold-care.html' },
-            { text: '💎 足金999、足金9999区别', link: 'gold-craft.html' }
-        ];
-
-        const container = document.getElementById('waterfallContainer');
-        const containerHeight = container.offsetHeight;
-        const occupiedPositions = new Set();
-        const minSpacing = 50; // 增加最小垂直间距
-        const maxActiveElements = 4; // 减少同时显示的元素数量
-        let activeElements = 0;
-
-        function isPositionOccupied(top) {
-            for (let pos of occupiedPositions) {
-                if (Math.abs(pos - top) < minSpacing) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        function findAvailablePosition() {
-            const maxAttempts = 15; // 增加尝试次数
-            const margin = 20; // 上下边距
-            for (let i = 0; i < maxAttempts; i++) {
-                const top = margin + Math.random() * (containerHeight - 2 * margin - 40);
-                if (!isPositionOccupied(top)) {
-                    occupiedPositions.add(top);
-                    return top;
-                }
-            }
-            return margin + Math.random() * (containerHeight - 2 * margin - 40);
-        }
-
-        function cleanupElement(element) {
-            occupiedPositions.delete(parseFloat(element.style.top));
-            element.remove();
-            activeElements--;
-        }
-
-        function createTextElement() {
-            if (activeElements >= maxActiveElements) {
-                return;
-            }
-
-            const text = texts[Math.floor(Math.random() * texts.length)];
-            const element = document.createElement('div');
-            element.className = 'waterfall-text';
-            element.textContent = text.text;
-            element.setAttribute('data-link', text.link);
-            
-            const top = findAvailablePosition();
-            element.style.top = `${top}px`;
-            
-            const duration = 15 + Math.random() * 5;
-            element.style.animationDuration = `${duration}s`;
-            
-            element.addEventListener('click', () => {
-                if (text.target === '_blank') {
-                    window.open(text.link, '_blank');
-                } else {
-                    window.location.href = text.link;
-                }
-            });
-            
-            container.appendChild(element);
-            activeElements++;
-
-            // 动画结束后清理元素
-            element.addEventListener('animationend', () => {
-                cleanupElement(element);
-            });
-
-            // 设置超时清理，防止动画未正常结束
-            setTimeout(() => {
-                if (element.parentNode === container) {
-                    cleanupElement(element);
-                }
-            }, (duration + 1) * 1000);
-        }
-
-        // 定期创建新的文字元素
-        setInterval(createTextElement, 2000);
-
-        // 初始化创建文字
-        for (let i = 0; i < maxActiveElements; i++) {
-            setTimeout(createTextElement, i * 1000);
-        }
-
-        // 定期检查并清理可能卡住的元素
-        setInterval(() => {
-            const elements = container.querySelectorAll('.waterfall-text');
-            if (elements.length > maxActiveElements) {
-                elements.forEach((element, index) => {
-                    if (index >= maxActiveElements) {
-                        cleanupElement(element);
-                    }
-                });
-            }
-        }, 5000);
-    </script>
-</body>
-</html> 
+</main>
+<footer>
+<div class="foot" id="contact">
+<div><a aria-label="洪浪珠宝 HONG LANG 首页" class="logo" href="./"><strong>洪浪珠宝</strong><small>HONG LANG</small></a></div>
+<div class="address"><p>广东省深圳市罗湖区水贝一路正福国际</p><p>周一至周日　10:00 – 24:00</p><button class="addressCopy" data-copy-address="">复制门店地址</button></div>
+<div class="service"><button aria-haspopup="dialog" data-open="contact"><svg aria-hidden="true"><use href="#chat"></use></svg>微信咨询</button><a href="tel:15695406000">156-9540-6000</a></div>
+</div>
+<div class="legal">© 2026 洪浪珠宝 <a href="https://beian.miit.gov.cn/" rel="noopener noreferrer" target="_blank">粤ICP备2026074313号-1</a></div>
+</footer><div class="dock" hidden=""><a href="./"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 10 10-8 10 8M5 8v13h14V8M10 21v-8h4v8"></path></svg>首页</a><button aria-haspopup="dialog" class="primary" data-open="contact"><svg aria-hidden="true"><use href="#chat"></use></svg><span>联系顾问</span></button></div>
+<dialog aria-labelledby="dialogTitle">
+<div class="drawer">
+<div class="top"><h2 id="dialogTitle">菜单</h2><button aria-label="关闭" id="close"><svg aria-hidden="true"><use href="#closeIcon"></use></svg></button></div>
+<div id="find"><input aria-label="搜索关键词" id="query" placeholder="搜索款式、回收、工费、圈口…" type="search"/></div>
+<div class="popular"><small>大家在问</small><div></div></div><nav aria-label="选择栏目" id="links"></nav>
+<section class="consult" id="consult">
+<div class="dialog-intro">
+<div aria-label="咨询业务" id="intent" role="group"><button data-kind="buy">选购</button><button data-kind="exchange">换购</button><button data-kind="recycle">回收</button><button data-kind="repair">维修</button></div>
+<div class="client-info"><img alt="" id="wishImage"/><div><h3 id="wishTitle">金饰选购</h3><p id="wishInfo"></p></div></div>
+</div>
+<div class="letter">
+<label for="message">想对顾问说的话</label>
+<textarea aria-describedby="localOnly" id="message" maxlength="500" rows="4" spellcheck="false"></textarea>
+<p class="tiny" id="localOnly">内容只留在本页，复制后请在微信中发送。</p>
+<button class="primary" id="copy">复制咨询内容</button><p id="copyStatus" role="status"></p>
+</div>
+<div id="wechat">
+<img alt="洪浪珠宝微信联系二维码" height="186" loading="lazy" src="assets/wechat.png" width="190"/>
+<div><b>微信联系洪浪珠宝</b><p>微信扫一扫，或保存二维码后在微信相册中识别。</p>
+<a download="洪浪珠宝微信.png" href="assets/wechat.png" id="saveQr">保存二维码</a></div>
+</div>
+<div class="dialog-phone"><a href="tel:15695406000">致电 156-9540-6000</a><p>每天 10:00 – 24:00</p></div>
+</section>
+</div>
+</dialog>
+<dialog aria-label="放大款式示意图" id="enlarge"><button aria-label="关闭大图" id="exitZoom"><svg aria-hidden="true"><use href="#closeIcon"></use></svg></button><img alt="" id="fullImage"/><p id="caption"></p></dialog>
+<script src="guide.js?v=9bef7f5e7c"></script>
+</body></html>
