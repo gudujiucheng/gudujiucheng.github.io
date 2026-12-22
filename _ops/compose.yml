@@ -15,7 +15,6 @@ services:
       GOMAXPROCS: 2
     volumes:
       - /opt/honglang-web/data:/data
-      - /opt/honglang-web/config/insights:/run/insights:ro
     logging:
       driver: json-file
       options:

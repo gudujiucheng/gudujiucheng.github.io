@@ -1,5 +1,5 @@
-// Site and first-party aggregate statistics. The data volume and password
-// are never under the document root. Request details are not persisted.
+// Site and first-party aggregate statistics. The data volume
+// is never under the document root. Request details are not persisted.
 package main
 
 import (
@@ -7,7 +7,6 @@ import (
 	"compress/gzip"
 	"context"
 	"crypto/sha256"
-	"crypto/subtle"
 	"embed"
 	"encoding/json"
 	"errors"
@@ -26,7 +25,7 @@ import (
 	"time"
 )
 
-//go:embed dashboard.html metrics.js
+//go:embed metrics.js
 var panels embed.FS
 var cn = time.FixedZone("CST", 8*3600)
 
@@ -161,10 +160,8 @@ func readAssets() map[string]Asset {
 	items["/metrics.js"] = buildAsset("metrics.js", script)
 	return items
 }
-func handler(s *Store, secret []byte) http.Handler {
+func handler(s *Store) http.Handler {
 	assets := readAssets()
-	dashboard, _ := panels.ReadFile("dashboard.html")
-	passwordHash := sha256.Sum256(secret)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
@@ -194,31 +191,6 @@ func handler(s *Store, secret []byte) http.Handler {
 			w.WriteHeader(405)
 			return
 		}
-		if path == "/insights" || strings.HasPrefix(path, "/insights/") {
-			w.Header().Set("X-Robots-Tag", "noindex, nofollow")
-			user, pwd, ok := r.BasicAuth()
-			a := sha256.Sum256([]byte(pwd))
-			if !ok || user != "honglang" || subtle.ConstantTimeCompare(a[:], passwordHash[:]) != 1 {
-				w.Header().Set("WWW-Authenticate", `Basic realm="Hong Lang Analytics", charset="UTF-8"`)
-				w.WriteHeader(401)
-				return
-			}
-			if path == "/insights/report" {
-				w.Header().Set("Content-Type", "application/json; charset=utf-8")
-				s.mu.Lock()
-				b, _ := json.Marshal(map[string]any{"today": day(time.Now()), "days": s.Days})
-				s.mu.Unlock()
-				w.Write(b)
-				return
-			}
-			if path != "/insights" && path != "/insights/" {
-				http.NotFound(w, r)
-				return
-			}
-			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			w.Write(dashboard)
-			return
-		}
 		if path == "/_health" {
 			w.Write([]byte("ready"))
 			return
@@ -239,15 +211,6 @@ func main() {
 	if file == "" {
 		file = "/data/aggregate.json"
 	}
-	passFile := os.Getenv("ADMIN_FILE")
-	if passFile == "" {
-		passFile = "/run/insights"
-	}
-	pass, e := os.ReadFile(passFile)
-	pass = bytes.TrimSpace(pass)
-	if e != nil || len(pass) < 24 {
-		log.Fatal("No dashboard credential")
-	}
 	s := &Store{Days: make(map[string]*Day), File: file}
 	if data, e := os.ReadFile(file); e == nil {
 		if json.Unmarshal(data, &s.Days) != nil || s.Days == nil {
@@ -256,11 +219,17 @@ func main() {
 	} else if !os.IsNotExist(e) {
 		log.Fatal(e)
 	}
+	if _, err := os.Stat(file); os.IsNotExist(err) {
+		s.dirty = true
+		if err := s.save(); err != nil {
+			log.Fatal(err)
+		}
+	}
 	addr := os.Getenv("BIND")
 	if addr == "" {
 		addr = ":8080"
 	}
-	srv := &http.Server{Addr: addr, Handler: handler(s, pass), ReadHeaderTimeout: 4 * time.Second, ReadTimeout: 7 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 45 * time.Second, MaxHeaderBytes: 16384}
+	srv := &http.Server{Addr: addr, Handler: handler(s), ReadHeaderTimeout: 4 * time.Second, ReadTimeout: 7 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 45 * time.Second, MaxHeaderBytes: 16384}
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
 	go func() {
