@@ -1,0 +1,28 @@
+name: honglang-website
+services:
+  web:
+    image: honglang-website:${VERSION:?version}
+    container_name: honglang-web-prod
+    build: .
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 112m
+    pids_limit: 80
+    environment:
+      GOMEMLIMIT: 72MiB
+      GOMAXPROCS: 2
+    volumes:
+      - /opt/honglang-web/data:/data
+      - /opt/honglang-web/config/insights:/run/insights:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+    networks: [website]
+networks:
+  website:
+    external: true
+    name: honglang-web-network
