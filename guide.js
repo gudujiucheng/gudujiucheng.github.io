@@ -23,7 +23,11 @@ function setupChatLink(link) {
   link.href = chatLink.href;
   link.rel = "noreferrer noopener";
   link.target = chatLink.target;
-  if (!mobileChat) link.setAttribute("aria-haspopup", "dialog");
+  if (!mobileChat)
+    link.setAttribute(
+      "aria-description",
+      "在新标签页打开微信客服，未能连接时可返回扫码。",
+    );
 }
 $$('a[data-open="contact"]').forEach(setupChatLink);
 const mode = document.body.dataset.site === "yes";
@@ -288,7 +292,7 @@ function drawMenu(searchMode) {
       quick.dataset.open = "options";
       quick.setAttribute("aria-haspopup", "dialog");
       quick.className = "instant";
-      quick.textContent = "微信与电话 · 联系洪浪珠宝";
+      quick.textContent = "客服二维码、咨询草稿与电话";
       list.append(quick);
     }
     for (const [, s] of ranked.slice(0, 10))
@@ -308,11 +312,10 @@ function drawMenu(searchMode) {
   if (!list.children.length)
     list.innerHTML =
       "<p>未找到相关内容。试试「换购」「回收」「保养」，也可以直接咨询顾问。</p>";
-  if (!$(".instant", list))
-    list.insertAdjacentHTML(
-      "beforeend",
-      '<a data-open="contact" class="chatAction"><svg aria-hidden="true"><use href="#chat"/></svg>联系珠宝顾问</a>',
-    );
+  list.insertAdjacentHTML(
+    $(".instant", list) ? "afterbegin" : "beforeend",
+    '<a data-open="contact" class="chatAction"><svg aria-hidden="true"><use href="#chat"/></svg>联系珠宝顾问</a>',
+  );
   const link = $('a[data-open="contact"]', list);
   if (link) setupChatLink(link);
   if (!$(".instant", list))
@@ -331,7 +334,56 @@ function drawMenu(searchMode) {
   };
   $(".popular div").append(b);
 });
+// The official desktop landing page initiates the client handoff.
+// Tab visibility cannot tell us whether a chat actually started.
+const launchStatus = $("#launchStatus");
+let launchTimer,
+  pendingAdvisor = null;
+function cancelLaunch() {
+  clearTimeout(launchTimer);
+  pendingAdvisor = null;
+  launchStatus.hidden = true;
+}
+function showScan() {
+  if (!pendingAdvisor) return;
+  const saved = pendingAdvisor;
+  cancelLaunch();
+  openPanel("contact", saved);
+}
+function launchDesktop(trigger) {
+  cancelLaunch();
+  if (dialog.open) dialog.close();
+  pendingAdvisor = trigger;
+  launchStatus.hidden = false;
+  $("#launchText").textContent = "正在打开微信客服…";
+  function check() {
+    if (!pendingAdvisor) return;
+    $("#launchText").textContent = "未能打开微信？";
+    if (!document.hidden && document.hasFocus()) showScan();
+  }
+  launchTimer = setTimeout(check, 2400);
+  // If focus moved to the official page, offer help when this page is visible again.
+}
+$("#scanNow").onclick = showScan;
+$("#hideLaunch").onclick = cancelLaunch;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") cancelLaunch();
+});
+document.addEventListener(
+  "click",
+  (e) => {
+    if (
+      pendingAdvisor &&
+      !e.target.closest('#launchStatus,[data-open="contact"]')
+    )
+      cancelLaunch();
+  },
+  true,
+);
+window.addEventListener("hashchange", cancelLaunch);
+window.addEventListener("pagehide", cancelLaunch);
 function openPanel(name, trigger) {
+  cancelLaunch();
   $("#dialogTitle").textContent = {
     nav: "探索洪浪",
     search: "搜索指南",
@@ -346,6 +398,9 @@ function openPanel(name, trigger) {
   if (name !== "contact") drawMenu(name === "search");
   else prepareContact(trigger);
   if (!dialog.open) dialog.showModal();
+  if (name === "contact") {
+    document.dispatchEvent(new Event("hl:qr"));
+  }
   dialog.scrollTop = 0;
   (name === "search" ? query : $("#close")).focus({ preventScroll: true });
 }
@@ -360,10 +415,11 @@ document.addEventListener("click", (e) => {
     const name = action.dataset.open;
     if (name === "contact") {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (!mobileChat && typeof dialog.showModal === "function")
-        e.preventDefault();
-      // Keep the draft and scan option on the original page if the app can't open.
-      if (typeof dialog.showModal === "function") openPanel("contact", action);
+      // Leave the real HTTPS anchor intact. The browser handles the tap synchronously.
+      if (typeof dialog.showModal === "function") {
+        if (mobileChat) openPanel("contact", action);
+        else launchDesktop(action);
+      }
     } else openPanel(name === "options" ? "contact" : name, action);
   }
   if (

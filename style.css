@@ -545,3 +545,12 @@ html{scrollbar-gutter:stable}
  .mobileChat #intent{margin-bottom:10px}
  .mobileChat .client-info{margin-bottom:6px}
 }
+/* Keep the official client launch first. QR and retry stay on this page. */
+#launchStatus{display:flex;gap:14px;align-items:center;position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--wine);color:#fff7ea;padding:7px 8px 7px 24px;z-index:8;box-shadow:0 7px 28px #4a1c1726;max-width:calc(100vw - 24px);font-size:15px}
+#launchStatus span{white-space:nowrap}
+#scanNow{text-decoration:underline;text-underline-offset:5px;color:#ffe5af;white-space:nowrap}
+#hideLaunch svg{width:17px}
+#openWeChat{display:flex}
+.mobileChat .pcOnly{display:none}
+body:not(.mobileChat) #openWeChat{margin:0 0 10px}
+@media(max-width:760px){#launchStatus{bottom:90px;font-size:13px;gap:8px;padding:4px 5px 4px 13px}}
