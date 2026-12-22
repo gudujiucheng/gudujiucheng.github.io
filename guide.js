@@ -8,6 +8,24 @@ const byId = (id) => document.getElementById(id);
 const dialog = $("dialog");
 const zoom = $("#enlarge");
 const query = $("#query");
+const chatLink = $("#openWeChat");
+// Use the official HTTPS link in the user's tap, without an iframe or private URL scheme.
+const inWeChat = /MicroMessenger/i.test(navigator.userAgent);
+const mobileChat =
+  /Android|iPhone|iPod|iPad|Mobile/i.test(navigator.userAgent) ||
+  navigator.userAgentData?.mobile === true ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ||
+  (matchMedia("(pointer: coarse)").matches &&
+    matchMedia("(max-width: 960px)").matches);
+document.body.classList.toggle("mobileChat", mobileChat);
+if (inWeChat && mobileChat) chatLink.target = "_self";
+function setupChatLink(link) {
+  link.href = chatLink.href;
+  link.rel = "noreferrer noopener";
+  link.target = chatLink.target;
+  if (!mobileChat) link.setAttribute("aria-haspopup", "dialog");
+}
+$$('a[data-open="contact"]').forEach(setupChatLink);
 const mode = document.body.dataset.site === "yes";
 const entry = document.body.dataset.entry || "home";
 const pages = directory.pages.map((item) => ({
@@ -121,7 +139,7 @@ function route() {
 window.addEventListener("hashchange", route);
 window.addEventListener("pageshow", (e) => {
   if (!e.persisted) return;
-  if (dialog.open) dialog.close();
+  if (dialog.open && $("#consult").hidden) dialog.close();
   if (zoom.open) zoom.close();
   if ($("#swapcalc")) computeSwap();
   if ($("#weight")) calculate();
@@ -267,7 +285,7 @@ function drawMenu(searchMode) {
       .sort((a, b) => b[0] - a[0]);
     if (/微信|电话|联系|客服|咨询|二维码|扫码|找顾问/.test(key)) {
       const quick = document.createElement("button");
-      quick.dataset.open = "contact";
+      quick.dataset.open = "options";
       quick.setAttribute("aria-haspopup", "dialog");
       quick.className = "instant";
       quick.textContent = "微信与电话 · 联系洪浪珠宝";
@@ -293,7 +311,14 @@ function drawMenu(searchMode) {
   if (!$(".instant", list))
     list.insertAdjacentHTML(
       "beforeend",
-      '<button data-open="contact"><svg aria-hidden="true"><use href="#chat"/></svg>联系珠宝顾问</button>',
+      '<a data-open="contact" class="chatAction"><svg aria-hidden="true"><use href="#chat"/></svg>联系珠宝顾问</a>',
+    );
+  const link = $('a[data-open="contact"]', list);
+  if (link) setupChatLink(link);
+  if (!$(".instant", list))
+    list.insertAdjacentHTML(
+      "beforeend",
+      '<button data-open="options" aria-haspopup="dialog">客服二维码、咨询草稿与电话</button>',
     );
 }
 ["换购工费", "回收价格", "没有发票", "5G", "尺寸", "维修"].forEach((label) => {
@@ -331,7 +356,16 @@ query.addEventListener("keydown", (e) => {
 });
 document.addEventListener("click", (e) => {
   const action = e.target.closest("[data-open]");
-  if (action) openPanel(action.dataset.open, action);
+  if (action) {
+    const name = action.dataset.open;
+    if (name === "contact") {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!mobileChat && typeof dialog.showModal === "function")
+        e.preventDefault();
+      // Keep the draft and scan option on the original page if the app can't open.
+      if (typeof dialog.showModal === "function") openPanel("contact", action);
+    } else openPanel(name === "options" ? "contact" : name, action);
+  }
   if (
     e.target.closest("#close") ||
     (e.target === dialog &&
@@ -538,10 +572,20 @@ let currentKind = "",
   selection = "",
   calculator = "";
 const drafts = new Map();
+let currentKey = "";
 const draftKey = () =>
-  currentKind + "|" + (currentKind === "buy" ? selection : "");
+  currentKind +
+  "|" +
+  (currentKind === "buy"
+    ? selection
+    : currentKind === "exchange"
+      ? swapMessage
+      : currentKind === "recycle"
+        ? sellMessage
+        : "");
 function prepareContact(trigger) {
-  drafts.clear();
+  if (currentKind) drafts.set(currentKey, $("#message").value);
+  $(".backupContact").open = false;
   selection = trigger.dataset.item || "";
   calculator = trigger.dataset.calc || "";
   currentKind = "";
@@ -549,7 +593,7 @@ function prepareContact(trigger) {
   selectIntent(Object.hasOwn(intents, preset) ? preset : "buy");
 }
 function selectIntent(kind) {
-  if (currentKind) drafts.set(draftKey(), $("#message").value);
+  if (currentKind) drafts.set(currentKey, $("#message").value);
   currentKind = kind;
   $$("#intent button").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.kind === kind)),
@@ -580,7 +624,8 @@ function selectIntent(kind) {
   $("#wishImage").src = image.src;
   $("#wishTitle").textContent = title;
   $("#wishInfo").textContent = info;
-  $("#message").value = drafts.get(draftKey()) ?? "您好，" + words;
+  currentKey = draftKey();
+  $("#message").value = drafts.get(currentKey) ?? "您好，" + words;
   $("#copyStatus").textContent = "";
 }
 $$("#intent button").forEach(

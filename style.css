@@ -510,3 +510,38 @@ html{scrollbar-gutter:stable}
 /* Direct links focus the relevant heading for assistive technology. */
 :is(section,h2,div)[tabindex="-1"]:focus{outline:none}
 @media(forced-colors:active){:focus-visible{outline:2px solid Highlight}}
+/* Direct mobile chat and a desktop scan option */
+.chatAction{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:10px}
+.chatAction.primary,.chatAction.inquire{display:flex;width:fit-content}
+.chatAction.primary{min-height:48px}
+.chatAction.full,.reclaim .chatAction.primary{width:100%}
+.bar .actions .chatAction{font-size:14px;letter-spacing:.08em;min-width:44px}
+.invite .chatAction{width:fit-content;display:flex;padding:0 32px;min-height:48px;background:var(--wine);color:white;margin:20px auto 0}
+#recycle .toolrow .chatAction{background:var(--wine);color:var(--paper);font-size:14px;border:1px solid var(--wine);padding:8px;flex:1 1 auto}
+.reclaim .chatAction{line-height:1.65;letter-spacing:0}
+.service .chatAction{font-size:15px}
+.service .backup-trigger{font-size:13px;color:#fae4c8;text-decoration:underline;text-underline-offset:4px;min-height:36px}
+#links .chatAction{justify-content:flex-start;gap:12px;color:var(--wine)}
+#wechat{grid-template-columns:51% 1fr;padding:0 0 15px;gap:16px;margin-bottom:14px}
+#wechat img{height:auto;aspect-ratio:1}
+#saveQr{min-height:40px}
+#openWeChat,.mobileHelp{display:none}
+.mobileChat #openWeChat{display:flex}
+.mobileChat .mobileHelp{display:block;color:var(--muted);font-size:13px;line-height:1.65;margin:10px 0 12px}
+#intent{margin-bottom:14px}
+.backupContact{font-size:14px;color:var(--wine);text-align:center;border-top:1px solid var(--rule);margin-top:10px}
+.backupContact summary{min-height:44px;padding:10px 0;cursor:pointer}
+.backupContact img{width:180px;height:auto;margin:auto}
+.backupContact a{display:inline-block;padding:10px;text-decoration:underline;text-underline-offset:4px}
+#consult .dialog-phone{padding-top:4px}
+@media(max-width:760px){
+ .dock .chatAction.primary{flex:1;font-size:15px;min-height:44px}
+ .look .chatAction{gap:4px}
+ .service{flex-wrap:wrap;gap:4px 16px}
+ .service .backup-trigger{flex-basis:100%}
+ #recycle .toolrow .chatAction{font-size:clamp(12px,3.5vw,14px);padding-inline:4px}
+ #wechat{grid-template-columns:46% 1fr;gap:14px;margin-bottom:12px;padding-bottom:10px}
+ #wechat p{font-size:13px}
+ .mobileChat #intent{margin-bottom:10px}
+ .mobileChat .client-info{margin-bottom:6px}
+}
