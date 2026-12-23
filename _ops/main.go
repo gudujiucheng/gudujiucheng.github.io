@@ -146,8 +146,7 @@ func readAssets() map[string]Asset {
 				log.Fatal(err)
 			}
 			if bytes.Contains(b, []byte("data-site=\"yes\"")) {
-				b = bytes.Replace(b, []byte("</body>"), []byte("<script src=\"/metrics.js?v=1\" defer></script></body>"), 1)
-				b = bytes.Replace(b, []byte("<div class=\"legal\">"), []byte("<div class=\"legal\"><button type=\"button\" id=\"privacyStats\" style=\"font-size:12px;min-height:32px\">访问统计说明</button>"), 1)
+				b = bytes.Replace(b, []byte("</body>"), []byte("<script src=\"/metrics.js?v=2\" defer></script></body>"), 1)
 			}
 			items[strings.TrimPrefix(f, "site")] = buildAsset(f, b)
 		}

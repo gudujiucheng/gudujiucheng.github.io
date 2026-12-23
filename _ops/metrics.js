@@ -66,13 +66,26 @@
       body: [name, page, device, channel, intent(kind)].join("|"),
     }).catch(() => {});
   }
-  const notice = document.querySelector("#privacyStats");
-  notice?.addEventListener("click", () => {
+  const notice = document.createElement("button");
+  notice.type = "button";
+  notice.id = "privacyStats";
+  notice.textContent = "隐私设置";
+  notice.style.cssText = "font-size:13px;min-height:44px;margin-top:12px";
+  const links = document.querySelector("#links");
+  const find = document.querySelector("#find");
+  if (links && find) {
+    links.after(notice);
+    const sync = () => { notice.hidden = links.hidden || !find.hidden; };
+    const observer = new MutationObserver(sync);
+    for (const el of [links, find]) observer.observe(el, { attributeFilter: ["hidden"] });
+    sync();
+  }
+  notice.addEventListener("click", () => {
     const modal = document.createElement("dialog");
-    modal.setAttribute("aria-label", "访问统计说明");
+    modal.setAttribute("aria-label", "隐私设置");
     modal.className = "right";
     modal.innerHTML =
-      '<div class="drawer"><div class="top"><h2>访问统计说明</h2><button aria-label="关闭说明" style="font-size:26px">×</button></div><p>为了解哪些内容更有用，本站按天统计页面浏览、设备和来源类别，以及试算、咨询、扫码入口展示等次数。</p><p style="margin:18px 0">仅汇总分类计数，保留约一年。统计不会上传咨询草稿、试算数值、搜索词、完整来源网址或访客编号。每日去重只在本机记录最近访问日期。咨询跳转后的服务由微信提供。</p><p role="status" style="margin-bottom:18px"></p><button class="primary full"></button></div>';
+      '<div class="drawer"><div class="top"><h2>隐私设置</h2><button aria-label="关闭说明" style="font-size:26px">×</button></div><p>为了解哪些内容更有用，本站按天统计页面浏览、设备和来源类别，以及试算、咨询、扫码入口展示等次数。</p><p style="margin:18px 0">仅汇总分类计数，保留约一年。统计不会上传咨询草稿、试算数值、搜索词、完整来源网址或访客编号。每日去重只在本机记录最近访问日期。咨询跳转后的服务由微信提供。</p><p role="status" style="margin-bottom:18px"></p><button class="primary full"></button></div>';
     document.body.append(modal);
     const update = () => {
       modal.querySelector("[role=status]").textContent = disabled
